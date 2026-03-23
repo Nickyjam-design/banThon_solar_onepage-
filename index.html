@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>สถานีบ้านถ่อน — ผลประหยัดพลังงานจากโซล่าเซลล์</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Kanit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --sun:#F5A623;--sun2:#FDE9B8;--sun3:#C07D10;
+  --blue:#1A5F9E;--blue2:#D6E8F8;--blue3:#0D3A60;
+  --green:#27AE60;--green2:#D4F0E1;--green3:#1E7A5F;
+  --red:#E74C3C;--red2:#FDDDD8;
+  --bg:#F0F4FA;--card:#FFFFFF;--text:#1A202C;--muted:#64748B;--border:#E2E8F0;
+}
+html,body{width:100%;height:100%;background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-family:'Sarabun',sans-serif}
+
+.slide-wrap{width:min(100vw, calc(100vh * 16/9));aspect-ratio:16/9;position:relative}
+.slide{width:100%;height:100%;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;font-size:clamp(8px,1.1vw,13px)}
+
+/* HEADER */
+.hd{background:linear-gradient(120deg,#0B2545 0%,#1A5F9E 55%,#1B6B4E 100%);padding:.85em 1.8em .7em;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:flex-end;gap:1em}
+.hd::before{content:'';position:absolute;right:-3em;top:-4em;width:18em;height:18em;background:rgba(245,166,35,.12);border-radius:50%;pointer-events:none}
+.hd-left{flex:0 0 auto;z-index:1}
+.hd-badge{background:rgba(245,166,35,.22);border:1px solid rgba(245,166,35,.45);color:#FDE9B8;font-size:.72em;font-weight:700;letter-spacing:1.2px;padding:.28em .9em;border-radius:20px;text-transform:uppercase;margin-bottom:.35em;display:inline-block}
+.hd h1{font-family:'Kanit',sans-serif;color:#fff;font-size:1.9em;font-weight:700;line-height:1.15}
+.hd h1 span{color:var(--sun)}
+.hd-sub{color:rgba(255,255,255,.62);font-size:.78em;margin-top:.12em}
+.hd-stats{display:flex;gap:.55em;z-index:1;align-items:flex-end}
+.hs{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:.75em;padding:.48em .85em;text-align:center;white-space:nowrap}
+.hs-v{font-family:'Kanit',sans-serif;font-size:1.3em;font-weight:700;color:#fff;line-height:1}
+.hs-v small{font-size:.52em;font-weight:400;color:rgba(255,255,255,.58);margin-left:.2em}
+.hs-l{font-size:.62em;color:rgba(255,255,255,.48);margin-top:.18em}
+.hd-org{color:rgba(255,255,255,.38);font-size:.65em;text-align:right;line-height:1.6;z-index:1;flex:0 0 auto}
+
+/* BODY */
+.body{display:grid;grid-template-columns:1.08fr 1fr;gap:.55em;padding:.55em .95em;min-height:0}
+
+/* LEFT */
+.left{display:grid;grid-template-rows:auto 1fr;gap:.55em;min-height:0}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.45em}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:.75em;padding:.5em .55em;text-align:center}
+.kpi-icon{font-size:.95em;margin-bottom:.08em}
+.kpi-v{font-family:'Kanit',sans-serif;font-size:1.15em;font-weight:700;color:var(--text);line-height:1}
+.kpi-v small{font-size:.55em;font-weight:400;color:var(--muted)}
+.kpi-l{font-size:.62em;color:var(--muted);margin-top:.18em;line-height:1.3}
+
+.ba-card{background:var(--card);border:1px solid var(--border);border-radius:.85em;padding:.65em .85em;display:flex;flex-direction:column;min-height:0}
+.sec-title{font-size:.68em;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:.45em;display:flex;align-items:center;gap:.38em}
+.sec-title::before{content:'';width:3px;height:1em;background:var(--sun);border-radius:2px;display:inline-block;flex-shrink:0}
+.ba-row{display:grid;grid-template-columns:1fr auto 1fr;gap:.25em;align-items:center;flex:0 0 auto}
+.ba-box{border-radius:.65em;padding:.55em .65em;text-align:center}
+.ba-before{background:linear-gradient(135deg,#FEF0EE,#FDDDD8);border:1.5px solid #F5C6BE}
+.ba-after{background:linear-gradient(135deg,#EAF7F0,#D4F0E1);border:1.5px solid #A8DBBF}
+.ba-yr{font-size:.6em;font-weight:700;letter-spacing:.9px;text-transform:uppercase;margin-bottom:.18em}
+.ba-before .ba-yr{color:#C0392B}.ba-after .ba-yr{color:var(--green3)}
+.ba-lbl{font-size:.6em;color:var(--muted);margin-bottom:.25em}
+.ba-num{font-family:'Kanit',sans-serif;font-size:1.45em;font-weight:700;line-height:1}
+.ba-before .ba-num{color:var(--red)}.ba-after .ba-num{color:var(--green)}
+.ba-sub{font-size:.58em;color:var(--muted);margin-top:.12em}
+.ba-money{font-family:'Kanit',sans-serif;font-size:.95em;font-weight:600;margin-top:.25em}
+.ba-before .ba-money{color:#C0392B}.ba-after .ba-money{color:var(--green3)}
+.ba-tag{background:var(--sun2);color:var(--sun3);border-radius:.35em;padding:.18em .45em;font-size:.58em;font-weight:700;margin-top:.25em;display:inline-block}
+.ba-arrow{text-align:center;font-size:1.3em;color:var(--muted);padding:0 .25em}
+
+.pill-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.38em;margin-top:.45em}
+.pill{border-radius:.55em;padding:.4em .55em;text-align:center}
+.pill-green{background:var(--green2)}.pill-sun{background:var(--sun2)}.pill-blue{background:var(--blue2)}
+.pill-v{font-family:'Kanit',sans-serif;font-size:1em;font-weight:700}
+.pill-green .pill-v{color:var(--green)}.pill-sun .pill-v{color:var(--sun3)}.pill-blue .pill-v{color:var(--blue3)}
+.pill-l{font-size:.58em;color:var(--muted);margin-top:.1em}
+
+/* RIGHT */
+.right{display:grid;grid-template-rows:1fr auto;gap:.55em;min-height:0}
+
+.tbl-card{background:var(--card);border:1px solid var(--border);border-radius:.85em;padding:.55em .85em;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+table{width:100%;border-collapse:collapse;font-size:.69em;flex:1}
+thead th{font-size:.78em;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);padding:.3em .45em;text-align:right;border-bottom:1.5px solid var(--border)}
+thead th:first-child{text-align:left}
+tbody td{padding:.26em .45em;text-align:right;border-bottom:1px solid #F1F5F9}
+tbody td:first-child{text-align:left;font-weight:600}
+tbody tr:last-child td{border-bottom:none;font-weight:700;background:#F0FFF6}
+tbody tr:hover td{background:#F8FAFC}
+.solar-n{color:var(--sun3);font-weight:600}
+.grid-n{color:var(--blue3)}
+.save-n{color:var(--green);font-weight:700}
+.bdg{display:inline-block;border-radius:.28em;padding:.08em .38em;font-size:.85em;font-weight:700}
+.bdg-red{background:#FEE;color:#C0392B}
+.bdg-green{background:var(--green2);color:var(--green3)}
+.mini-bar{display:flex;height:3px;border-radius:2px;overflow:hidden;margin-top:2px}
+.mb-s{background:var(--sun)}.mb-g{background:var(--blue)}
+
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:.85em;padding:.55em .85em;display:flex;flex-direction:column;min-height:0}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:.75em;flex:1;min-height:0}
+.ch-wrap{position:relative;min-height:0;flex:1}
+.leg-dot{width:.7em;height:.7em;border-radius:.12em;display:inline-block}
+
+/* FOOTER */
+.ft{background:#1A202C;padding:.35em 1.8em;display:flex;justify-content:space-between;align-items:center}
+.ft-l{color:rgba(255,255,255,.38);font-size:.62em;line-height:1.6}
+.ft-r{color:rgba(255,255,255,.38);font-size:.62em;text-align:right}
+.ft-r strong{color:var(--sun)}
+</style>
+</head>
+<body>
+<div class="slide-wrap">
+<div class="slide">
+
+<!-- HEADER -->
+<div class="hd">
+  <div class="hd-left">
+    <div class="hd-badge">☀ รายงานผลประหยัดพลังงาน</div>
+    <h1>สถานีผลิตน้ำ<span>บ้านถ่อน</span></h1>
+    <div class="hd-sub">ผลการติดตั้งระบบโซล่าเซลล์ — ตั้งแต่ปี 2562 ถึงปัจจุบัน</div>
+  </div>
+  <div class="hd-stats">
+    <div class="hs"><div class="hs-v">2,420,405<small>หน่วย</small></div><div class="hs-l">พลังงานโซล่าสะสมรวม</div></div>
+    <div class="hs"><div class="hs-v">฿9,537,549</div><div class="hs-l">ประหยัดค่าไฟรวม (ประมาณ)</div></div>
+    <div class="hs"><div class="hs-v">~15.9%<small>เฉลี่ย</small></div><div class="hs-l">ลดการใช้กริดต่อปี</div></div>
+    <div class="hs"><div class="hs-v">2562<small>เริ่ม</small></div><div class="hs-l">ปีที่เริ่มผลิตไฟฟ้า</div></div>
+  </div>
+  <div class="hd-org">การประปาส่วนภูมิภาค เขต 7<br>อุดรธานี</div>
+</div>
+
+<!-- BODY -->
+<div class="body">
+
+  <div class="left">
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-icon">⚡</div><div class="kpi-v">2,426,743<small> หน่วย/ปี</small></div><div class="kpi-l">การใช้ไฟก่อนติดตั้ง (ปี 2561)</div></div>
+      <div class="kpi"><div class="kpi-icon">☀️</div><div class="kpi-v">345,772<small> หน่วย/ปี</small></div><div class="kpi-l">โซล่าเฉลี่ยต่อปี</div></div>
+      <div class="kpi"><div class="kpi-icon">💰</div><div class="kpi-v">฿1,362,507<small>/ปี</small></div><div class="kpi-l">ประหยัดค่าไฟเฉลี่ยต่อปี</div></div>
+      <div class="kpi"><div class="kpi-icon">📉</div><div class="kpi-v">3.57<small> บาท/หน่วย</small></div><div class="kpi-l">อัตราค่าไฟเฉลี่ย (ปี 2561)</div></div>
+    </div>
+
+    <div class="ba-card">
+      <div class="sec-title">เปรียบเทียบก่อนและหลังติดตั้งโซล่าเซลล์</div>
+      <div class="ba-row">
+        <div class="ba-box ba-before">
+          <div class="ba-yr">ก่อนติดตั้ง — ปี 2561</div>
+          <div class="ba-lbl">ใช้ไฟฟ้าจากกริดทั้งหมด</div>
+          <div class="ba-num">2,426,743</div>
+          <div class="ba-sub">หน่วย / ปี (kWh)</div>
+          <div class="ba-money">฿8,675,274</div>
+          <div class="ba-sub">ค่าไฟที่ชำระต่อปี</div>
+        </div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-box ba-after">
+          <div class="ba-yr">หลังติดตั้ง — ปี 2563 (Peak)</div>
+          <div class="ba-lbl">โซล่า + กริด รวมกัน</div>
+          <div class="ba-num">1,763,717</div>
+          <div class="ba-sub">หน่วยกริด / ปี (ลดจากโซล่า)</div>
+          <div class="ba-money">฿6,272,211</div>
+          <div class="ba-sub">ค่าไฟที่ชำระต่อปี</div>
+          <div class="ba-tag">☀ โซล่าผลิตได้ 386,485 หน่วย/ปี</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <div class="pill pill-green">
+          <div class="pill-v">-276,541 <span style="font-size:.6em;font-weight:400">หน่วย</span></div>
+          <div class="pill-l">ลดกริด (2563 vs 2561)</div>
+        </div>
+        <div class="pill pill-sun">
+          <div class="pill-v">18% <span style="font-size:.6em;font-weight:400">ของพลังงานรวม</span></div>
+          <div class="pill-l">สัดส่วนโซล่าสูงสุด (2563–64)</div>
+        </div>
+        <div class="pill pill-blue">
+          <div class="pill-v">฿1,716,657</div>
+          <div class="pill-l">ประหยัดสูงสุดต่อปี (2566)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="tbl-card">
+      <div class="sec-title">ข้อมูลรายปี</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left">ปี</th>
+            <th>โซล่า (หน่วย)</th>
+            <th>กริด (หน่วย)</th>
+            <th>ค่าไฟ (บาท)</th>
+            <th>ประหยัด (บาท)</th>
+            <th>%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#FFF8EE">
+            <td><span class="bdg bdg-red">Baseline</span> 2561</td>
+            <td style="color:var(--muted)">—</td><td class="grid-n">2,426,743</td>
+            <td>8,675,274</td><td style="color:var(--muted)">—</td><td style="color:var(--muted)">—</td>
+          </tr>
+          <tr>
+            <td>2562</td>
+            <td><span class="solar-n">245,945</span><div class="mini-bar"><div class="mb-s" style="width:11%"></div><div class="mb-g" style="width:89%"></div></div></td>
+            <td class="grid-n">1,987,391</td><td>7,188,399</td><td class="save-n">+889,585</td><td><span class="bdg bdg-green">11.0%</span></td>
+          </tr>
+          <tr>
+            <td>2563</td>
+            <td><span class="solar-n">386,485</span><div class="mini-bar"><div class="mb-s" style="width:18%"></div><div class="mb-g" style="width:82%"></div></div></td>
+            <td class="grid-n">1,763,717</td><td>6,272,211</td><td class="save-n">+1,374,436</td><td><span class="bdg bdg-green">18.0%</span></td>
+          </tr>
+          <tr>
+            <td>2564</td>
+            <td><span class="solar-n">403,961</span><div class="mini-bar"><div class="mb-s" style="width:18%"></div><div class="mb-g" style="width:82%"></div></div></td>
+            <td class="grid-n">1,835,707</td><td>6,512,606</td><td class="save-n">+1,433,147</td><td><span class="bdg bdg-green">18.0%</span></td>
+          </tr>
+          <tr>
+            <td>2565</td>
+            <td><span class="solar-n">365,255</span><div class="mini-bar"><div class="mb-s" style="width:16%"></div><div class="mb-g" style="width:84%"></div></div></td>
+            <td class="grid-n">1,943,154</td><td>8,094,863</td><td class="save-n">+1,521,593</td><td><span class="bdg bdg-green">15.8%</span></td>
+          </tr>
+          <tr>
+            <td>2566</td>
+            <td><span class="solar-n">370,309</span><div class="mini-bar"><div class="mb-s" style="width:15%"></div><div class="mb-g" style="width:85%"></div></div></td>
+            <td class="grid-n">2,179,454</td><td>10,103,401</td><td class="save-n">+1,716,657</td><td><span class="bdg bdg-green">14.5%</span></td>
+          </tr>
+          <tr>
+            <td>2567</td>
+            <td><span class="solar-n">382,061</span><div class="mini-bar"><div class="mb-s" style="width:14%"></div><div class="mb-g" style="width:86%"></div></div></td>
+            <td class="grid-n">2,397,511</td><td>9,821,242</td><td class="save-n">+1,565,087</td><td><span class="bdg bdg-green">13.7%</span></td>
+          </tr>
+          <tr>
+            <td>2568*</td>
+            <td><span class="solar-n">266,389</span><div class="mini-bar"><div class="mb-s" style="width:10%"></div><div class="mb-g" style="width:90%"></div></div></td>
+            <td class="grid-n">2,307,429</td><td>8,982,743</td><td class="save-n">+1,037,043</td><td><span class="bdg bdg-green">10.3%</span></td>
+          </tr>
+          <tr>
+            <td>รวม</td><td class="solar-n">2,420,405</td><td class="grid-n">14,414,353</td>
+            <td>57,974,465</td><td class="save-n">+9,537,549</td><td><span class="bdg bdg-green">~14.4%</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="font-size:.58em;color:var(--muted);margin-top:.28em">* ปี 2568 ข้อมูลบางส่วน (ม.ค.–ก.ย.) &nbsp;|&nbsp; แถบ: <span style="color:var(--sun3)">■ โซล่า</span> <span style="color:var(--blue3)">■ กริด</span></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="sec-title" style="margin-bottom:.28em">กราฟเปรียบเทียบ</div>
+      <div class="chart-row">
+        <div style="display:flex;flex-direction:column;min-height:0">
+          <div style="display:flex;gap:.8em;margin-bottom:.3em;font-size:.62em;color:var(--muted)">
+            <span style="display:flex;align-items:center;gap:.25em"><span class="leg-dot" style="background:#1A5F9E"></span>กริด</span>
+            <span style="display:flex;align-items:center;gap:.25em"><span class="leg-dot" style="background:#F5A623"></span>โซล่า</span>
+          </div>
+          <div class="ch-wrap" style="position:relative;flex:1"><canvas id="energyChart"></canvas></div>
+        </div>
+        <div style="display:flex;flex-direction:column;min-height:0">
+          <div style="display:flex;gap:.8em;margin-bottom:.3em;font-size:.62em;color:var(--muted)">
+            <span style="display:flex;align-items:center;gap:.25em"><span class="leg-dot" style="background:#27AE60"></span>ประหยัดค่าไฟ (บาท/ปี)</span>
+          </div>
+          <div class="ch-wrap" style="position:relative;flex:1"><canvas id="savingsChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="ft">
+  <div class="ft-l">การประปาส่วนภูมิภาค เขต 7 · สถานีผลิตน้ำบ้านถ่อน จ.อุดรธานี &nbsp;|&nbsp; ข้อมูล: ต.ค. 2560 – ม.ค. 2569</div>
+  <div class="ft-r">ระบบโซล่าเซลล์ติดตั้งปี พ.ศ. 2562 &nbsp;|&nbsp; ประหยัดสะสมรวม <strong>฿9,537,549</strong></div>
+</div>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const gridUnits=[2426743,1987391,1763717,1835707,1943154,2179454,2397511,2307429];
+const solarUnits=[0,245945,386485,403961,365255,370309,382061,266389];
+const savings=[0,889585,1374436,1433147,1521593,1716657,1565087,1037043];
+const labels=['2561','2562','2563','2564','2565','2566','2567','2568*'];
+
+new Chart(document.getElementById('energyChart'),{
+  type:'bar',
+  data:{labels,datasets:[
+    {label:'กริด',data:gridUnits,backgroundColor:'rgba(26,95,158,0.82)',borderRadius:{topLeft:0,topRight:0,bottomLeft:3,bottomRight:3},borderSkipped:false,stack:'s'},
+    {label:'โซล่า',data:solarUnits,backgroundColor:'rgba(245,166,35,0.9)',borderRadius:{topLeft:3,topRight:3,bottomLeft:0,bottomRight:0},borderSkipped:'bottom',stack:'s'}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+c.raw.toLocaleString()+' หน่วย'}}},
+    scales:{
+      x:{stacked:true,grid:{display:false},ticks:{font:{size:8},color:'#64748B',autoSkip:false,maxRotation:0}},
+      y:{stacked:true,grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:8},color:'#64748B',callback:v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?(v/1e3).toFixed(0)+'K':v},border:{display:false}}
+    }
+  }
+});
+
+new Chart(document.getElementById('savingsChart'),{
+  type:'bar',
+  data:{labels:labels.slice(1),datasets:[{
+    label:'ประหยัด',data:savings.slice(1),
+    backgroundColor:savings.slice(1).map((_,i)=>i===4?'rgba(39,174,96,1)':'rgba(39,174,96,0.72)'),
+    borderRadius:3,borderSkipped:false
+  }]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' ประหยัด: ฿'+c.raw.toLocaleString()}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:8},color:'#64748B',autoSkip:false,maxRotation:0}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:8},color:'#64748B',callback:v=>'฿'+(v/1e6).toFixed(1)+'M'},border:{display:false}}
+    }
+  }
+});
+</script>
+</body>
+</html>
